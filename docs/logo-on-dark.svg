@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="128" height="128" role="img"><title>LabOps Control Tower</title><path fill="#5bedee" fill-rule="evenodd" d="M35 4H65a5 5 0 0 1 0 10V27L81 56Q68 60 50 55T19 56L35 27V14a5 5 0 0 1 0-10Z M24 55C37 44 54 59 72 53L66 42C59 30 42 30 34 40Z"/>
+   <circle fill="#5bedee" cx="56" cy="44" r="5"/>
+   <path fill="#2dd2b2" fill-rule="evenodd" d="M19 55C40 41 61 65 78 51L95 81C99 88 93 96 85 96H15C7 96 1 88 5 81Z M29 76Q27 74 29 72L33 68Q35 66 37 68L45 76 64 57Q66 55 68 57L72 61Q74 63 72 65L48 89Q45 92 42 89Z"/></svg>

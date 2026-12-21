@@ -1,9 +1,18 @@
-# LabOps Control Tower
+# <picture><source media="(prefers-color-scheme: dark)" srcset="docs/logo-on-dark.svg"><img src="docs/logo-on-light.svg" alt="" width="34" height="34" align="absmiddle"></picture> LabOps Control Tower
 
 <!-- release -->
 **Prioritize late sample reports.** Filter overdue reports and billing discrepancies by sample. The queue orders late work by age and respects the selected report date.
 
-![LabOps Control Tower · Prioritize late sample reports](docs/workspace.jpg)
+[Read the full case study](docs/case-study.md) · [Operations summary](docs/workspace.jpg) · [Overdue reports](docs/overdue-reports.jpg) · [Billing review](docs/billing-review.jpg)
+
+[![Operations summary](docs/workspace.jpg)](docs/workspace.jpg)
+
+The example starts with 180 accepted samples. Late work, billing flags and the net fee difference describe different aspects of the same workload.
+
+| Overdue reports | Billing review |
+| --- | --- |
+| [![Overdue reports](docs/overdue-reports.jpg)](docs/overdue-reports.jpg) | [![Billing review](docs/billing-review.jpg)](docs/billing-review.jpg) |
+| The queue shows samples still open beyond the service deadline. The longest delays appear first, with a sample ID for investigation. | The Chennai North filter narrows the review to one site. Comparing expected and invoiced fees reveals differences that a net total can hide. |
 
 **Try it locally**  
 Filter the exception queue to overdue open reports, then search for a sample ID. A report completed after the snapshot stays open at that date and its invoice is excluded until completion. Invoice dates are unavailable in the source.
@@ -11,16 +20,6 @@ Filter the exception queue to overdue open reports, then search for a sample ID.
 A portfolio demo that turns lab operations data into a shortlist of samples that need attention. A lab manager can see late reports, compare expected fees with invoiced amounts, and review records that did not pass validation. The interface is deliberately simple: pick a site and date range, scan the metrics, then find the exact sample ID.
 
 The project uses synthetic data only. It is an operations monitoring prototype, not a laboratory information management system (LIMS), an accounting ledger, or a production deployment.
-
-## Earlier demo
-
-![Operations overview showing 180 samples, 94 past SLA and 47 billing flags](docs/overview.png)
-
-The overview reports on all three synthetic Chennai sites. The demo contains 180 accepted samples, with 157 reported and 23 open. It shows 94 samples past their deadline and 47 with billing flags. Three source rows were excluded at import.
-
-![Exception queue filtered to Chennai North](docs/exceptions.png)
-
-Filter Chennai North to November 25–29, 2026 and five samples remain; four have at least one exception. For example, S-0178 was late and billed INR 1,950 against an expected INR 1,800. These rendered demo images show values calculated by the project.
 
 ## What does it do?
 
@@ -100,3 +99,16 @@ Tests cover accepted and rejected counts, repeated imports, site filtering, the 
 - `web/index.html`: Dashboard interface.
 - `test_app.py`: Automated tests for the data pipeline.
 - `docs/`: Demo images generated from synthetic outputs.
+
+<details>
+<summary>Archive · Previous interface and walkthrough</summary>
+
+![Operations overview showing 180 samples, 94 past SLA and 47 billing flags](docs/overview.png)
+
+The overview reports on all three synthetic Chennai sites. The demo contains 180 accepted samples, with 157 reported and 23 open. It shows 94 samples past their deadline and 47 with billing flags. Three source rows were excluded at import.
+
+![Exception queue filtered to Chennai North](docs/exceptions.png)
+
+Filter Chennai North to November 25–29, 2026 and five samples remain; four have at least one exception. For example, S-0178 was late and billed INR 1,950 against an expected INR 1,800. These rendered demo images show values calculated by the project.
+
+</details>
