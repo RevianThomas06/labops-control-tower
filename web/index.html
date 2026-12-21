@@ -1,14 +1,54 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LabOps Control Tower</title><style>
 *{box-sizing:border-box}body{margin:0;background:#0b161d;color:#d9e7ec;font:15px system-ui}main{max-width:1050px;margin:auto;padding:32px 18px}h1{font-size:clamp(32px,6vw,55px);margin:3px 0}header p{color:#acbbc1}small,.teal{color:#66e4bc}section,form{background:#13242c;border:1px solid #26434d;border-radius:14px;padding:16px;margin-top:16px}form{display:flex;flex-wrap:wrap;gap:14px;align-items:end}label{display:grid;gap:6px}input,select,button{padding:9px;color:inherit;background:#1d343e;border:1px solid #45616b;border-radius:7px}button{background:#66e4bc;color:#142b28;font-weight:bold;cursor:pointer}#kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px}article{background:#0e1d25;padding:12px;border-radius:9px}article b{display:block;font-size:26px;margin-top:5px;color:#66e4bc}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap}th,td{padding:9px;text-align:left;border-bottom:1px solid #28404a}progress{width:min(45vw,360px);accent-color:#66e4bc}.warn{color:#ffd194}h2{margin:0 0 12px}
-</style><main><header><small>PORTFOLIO DEMO · SYNTHETIC DATA</small><h1>LabOps Control Tower</h1><p>Find late sample reports, billing discrepancies, and records that need correction.</p></header>
+
+body{font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{overflow-wrap:anywhere}h1{letter-spacing:-.052em;line-height:1.06}h2,h3,.brand{letter-spacing:-.03em}
+input,select,textarea,button,summary{font-family:inherit;max-width:100%}
+button,summary{transition:background .15s,border-color .15s;cursor:pointer}
+button{min-height:38px}button:disabled{cursor:not-allowed}
+:focus-visible{outline:3px solid #c98035;outline-offset:3px}
+table{font-size:14px;font-variant-numeric:tabular-nums}th{font-size:11px;text-transform:uppercase;letter-spacing:.055em}
+td,th{padding:11px 10px}tbody tr:hover{background:#8c99981c}
+.deskArt{position:absolute;right:0;width:32%;height:100%;top:0;pointer-events:none}
+.hero,.intro{position:relative;overflow:hidden}.hero p,.intro p{max-width:65%}
+.meter{height:7px;background:#879b9f38;overflow:hidden;border-radius:8px;margin:14px 0}
+.meter>i{display:block;height:100%;background:var(--signal,#0a745b);border-radius:inherit}
+nav button{font-size:14px}
+@media(max-width:760px){.deskArt{display:none}.hero p,.intro p{max-width:none}.hero,.intro{padding:20px}select,input{min-width:0}header label,.form label{min-width:0;max-width:100%}nav{gap:5px}nav button{font-size:13px}table{font-size:13px}td,th{padding:9px 7px}}
+
+body{background:#09191d;color:#edf5f4}main{max-width:1230px;padding:26px 28px}
+header{position:relative;padding:18px 0 15px}header p{max-width:62%}
+header small{font:600 11px monospace;letter-spacing:.15em}h1{font-size:clamp(31px,4vw,50px);margin-top:12px}
+section,form{background:#102529;border-color:#263e42;border-radius:12px;padding:20px}form{gap:16px}label{flex:1;min-width:154px;font-size:13px}
+input,select{background:#162f34;border-color:#3f5c60;color:white;min-width:0}
+#feedback,#count{color:#b9cece;font-size:13px}#kpi{padding:0;background:none;border:none}
+article{background:#173137;padding:16px;color:#cadbdb;font-size:14px}article b{font-size:28px}article:nth-child(4) b,article:nth-child(5) b{color:#ffd199}
+.triage{display:flex;gap:12px;flex-wrap:wrap}#trend p{display:flex;align-items:center;gap:10px;font-variant-numeric:tabular-nums}progress{flex:1;max-width:75%;height:15px}
+td:nth-child(5),td:nth-child(6){color:#ffcb8e}
+@media(max-width:760px){main{padding:12px}section,form{padding:15px}header p{max-width:100%}#kpi{grid-template-columns:1fr 1fr}label{width:100%}#trend p{font-size:12px}progress{min-width:0}}
+@media(min-width:761px){header p{max-width:66%}header h1{font-size:clamp(36px,5vw,54px)}}
+</style><main><header><small>PORTFOLIO DEMO · SYNTHETIC DATA</small><h1>LabOps Control Tower</h1><p>Find late sample reports, billing discrepancies, and records that need correction.</p><svg class="deskArt" viewBox="0 0 348 180" fill="none" aria-hidden="true"><g stroke="#85e4cc" stroke-width="1.4" opacity=".35"><path d="M28 47H305M28 75H305M28 103H305M28 131H305M72 19V150M130 19V150M188 19V150M246 19V150M304 19V150" stroke-dasharray="3 4"/></g><path d="M24 130H58Q68 128 76 99T96 113T128 89T154 53T176 110T212 89T241 52T269 112T320 122" stroke="#72e6c1" stroke-width="3"/><path d="M24 140H88Q107 138 116 102T147 126T186 84T214 48T246 126T285 117T320 131" stroke="#e7b963" stroke-width="2"/><circle cx="154" cy="53" r="5" fill="#72e6c1"/><circle cx="214" cy="48" r="5" fill="#e7b963"/></svg></header>
 <form id="filters"><label>Site<select name="site"><option value="">All sites</option><option>Chennai North</option><option>Chennai South</option><option>Chennai West</option></select></label><label>Received from<input type="date" name="start"></label><label>Received to<input type="date" name="end"></label><label>Report snapshot<input type="date" name="asof" value="2026-12-05" required></label><button>Apply filters</button></form>
-<p id="feedback" role="status"></p><section id="kpi" aria-label="Key metrics"></section><section><h2>Late samples by intake month</h2><div id="trend"></div></section><section><h2>Exception queue</h2><p id="count"></p><div class="scroll"><table><thead><tr><th>ID</th><th>Site</th><th>Received</th><th>Report</th><th>Flags</th><th>Expected</th><th>Invoiced</th></tr></thead><tbody id="issues"></tbody></table></div></section><section><h2>Rejected at import</h2><p>Source rows excluded from the dashboard. This list covers the whole import.</p><ul id="rejects"></ul></section></main>
+<p id="feedback" role="status"></p><section id="kpi" aria-label="Key metrics"></section><section><h2>Late samples by intake month</h2><div id="trend"></div></section><section><h2>Exception queue</h2><div class="triage"><select id="kind" aria-label="Filter exceptions"><option value="all">All flagged samples</option><option value="unreported">Overdue and still open</option><option value="late">Missed SLA</option><option value="billing">Billing review</option><option value="both">Both flags</option></select><input type="search" id="lookup" placeholder="Find sample ID" aria-label="Find sample ID"></div><p id="count" role="status"></p><div class="scroll"><table><thead><tr><th>ID</th><th>Site</th><th>Received</th><th>Report</th><th>Flags</th><th>Days late</th><th>Expected</th><th>Invoiced</th></tr></thead><tbody id="issues"></tbody></table></div></section><section><h2>Rejected at import</h2><p>Source rows excluded from the dashboard. This list covers the whole import.</p><ul id="rejects"></ul></section></main>
 <script>
 const el=id=>document.getElementById(id);const node=(tag,text)=>Object.assign(document.createElement(tag),{textContent:text}); const inr=x=>x==null?'—':new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(x);
 let run=0; async function load(){const n=++run;el('feedback').textContent='Loading…'; const args=new URLSearchParams(new FormData(el('filters')));try{const res=await fetch('/api/metrics?'+args),d=await res.json();if(n!==run)return;if(!res.ok)throw Error(d.error);el('feedback').textContent='Snapshot as of '+d.asof;
 const labels={total:'Samples',completed:'Reported',open:'Open',late:'Past SLA',billing:'Billing flags',net_gap:'Net billing gap'};el('kpi').replaceChildren(...Object.entries(labels).map(([k,v])=>{const a=node('article',v);a.append(node('b',k==='net_gap'?inr(d.summary[k]):d.summary[k]));return a;}));
 el('trend').replaceChildren(...d.trend.map(x=>{const p=node('p',x.month+' ');p.append(Object.assign(document.createElement('progress'),{max:x.total,value:x.late,ariaLabel:x.month+' late samples'}),document.createTextNode(' '+x.late+' / '+x.total));return p;}));if(!d.trend.length)el('trend').textContent='No samples for these filters.';
-el('count').textContent=d.issues.length+' sample(s) need review.';el('issues').replaceChildren(...d.issues.map(x=>{const tr=document.createElement('tr');[x.id,x.site,x.received,x.done||'Open',[x.late&&'SLA',x.billing&&'Billing'].filter(Boolean).join(' + '),inr(x.expected),inr(x.invoice)].forEach(y=>tr.append(node('td',y)));return tr;}));el('rejects').replaceChildren(...d.rejects.map(x=>node('li','CSV row '+x.line+' · '+(x.id||'no ID')+' · '+x.reason)));if(!d.rejects.length)el('rejects').textContent='No rejected rows.';
-}catch(e){if(n!==run)return;el('feedback').textContent='Could not update: '+e.message;['kpi','trend','issues','count','rejects'].forEach(k=>el(k).replaceChildren());}}
+function triage(){
+ const rows=d.issues.filter(x=>
+  x.id.toLowerCase().includes(el('lookup').value.trim().toLowerCase())&&
+  ({all:true,unreported:x.late&&!x.done,late:x.late,billing:x.billing,both:x.late&&x.billing})[el('kind').value]);
+ el('count').textContent=rows.length+' of '+d.issues.length+' flagged samples · longest delay first';
+ el('issues').replaceChildren(...rows.map(x=>{
+  const tr=document.createElement('tr');
+  [x.id,x.site,x.received,x.done||'Open',[x.late&&'SLA',x.billing&&'Billing'].filter(Boolean).join(' + '),x.days_late||'—',inr(x.expected),inr(x.invoice)].forEach(y=>tr.append(node('td',y)));
+  return tr;
+ }));
+}
+el('kind').onchange=el('lookup').oninput=triage;triage();
+
+el('rejects').replaceChildren(...d.rejects.map(x=>node('li','CSV row '+x.line+' · '+(x.id||'no ID')+' · '+x.reason)));if(!d.rejects.length)el('rejects').textContent='No rejected rows.';
+}catch(e){if(n!==run)return;el('kind').onchange=el('lookup').oninput=null;el('feedback').textContent='Could not update: '+e.message;['kpi','trend','issues','count','rejects'].forEach(k=>el(k).replaceChildren());}}
 el('filters').addEventListener('submit',e=>{e.preventDefault();load();});load();
 </script></html>

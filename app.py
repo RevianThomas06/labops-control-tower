@@ -78,8 +78,10 @@ def metrics(path, site='', start='', end='', asof='2026-12-05'):
            FROM flags""",args).fetchone())
         trend=[dict(x) for x in db.execute(sql+"""SELECT substr(received,1,7) month,COUNT(*) total,
            SUM(late) late FROM flags GROUP BY month ORDER BY month""",args)]
-        issues=[dict(x) for x in db.execute(sql+"""SELECT id,site,received,done,late,billing,expected,invoice
-           FROM flags WHERE late=1 OR billing=1 ORDER BY received DESC,id""",args)]
+        issues=[dict(x) for x in db.execute(sql+"""SELECT id,site,received,done,late,billing,expected,
+                 CASE WHEN done IS NOT NULL THEN invoice END invoice,
+                 MAX(0, CAST(julianday(COALESCE(done,?))-julianday(received) AS INTEGER)-sla) AS days_late
+           FROM flags WHERE late=1 OR billing=1 ORDER BY days_late DESC,received,id""",[*args,asof])]
         rejects=[dict(x) for x in db.execute('SELECT * FROM rejects ORDER BY line')]
     return dict(summary=summary,trend=trend,issues=issues,rejects=rejects,asof=asof)
 

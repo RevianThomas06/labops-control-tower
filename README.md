@@ -1,10 +1,18 @@
 # LabOps Control Tower
 
+<!-- release -->
+**Prioritize late sample reports.** Filter overdue reports and billing discrepancies by sample. The queue orders late work by age and respects the selected report date.
+
+![LabOps Control Tower · Prioritize late sample reports](docs/workspace.jpg)
+
+**Try it locally**  
+Filter the exception queue to overdue open reports, then search for a sample ID. A report completed after the snapshot stays open at that date and its invoice is excluded until completion. Invoice dates are unavailable in the source.
+
 A portfolio demo that turns lab operations data into a shortlist of samples that need attention. A lab manager can see late reports, compare expected fees with invoiced amounts, and review records that did not pass validation. The interface is deliberately simple: pick a site and date range, scan the metrics, then find the exact sample ID.
 
 The project uses synthetic data only. It is an operations monitoring prototype, not a laboratory information management system (LIMS), an accounting ledger, or a production deployment.
 
-## Demo
+## Earlier demo
 
 ![Operations overview showing 180 samples, 94 past SLA and 47 billing flags](docs/overview.png)
 

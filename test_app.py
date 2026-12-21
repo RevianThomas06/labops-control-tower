@@ -29,3 +29,14 @@ class Pipeline(unittest.TestCase):
         self.assertEqual(metrics(self.db,start='2026-12-01')['summary']['total'],0)
         with self.assertRaises(ValueError): metrics(self.db,start='2026-11-01',end='2026-10-01')
 
+
+
+    def test_exception_age_and_snapshot(self):
+        d=metrics(self.db,asof='2026-11-04')
+        days=[r['days_late'] for r in d['issues']]
+        self.assertEqual(days,sorted(days,reverse=True))
+        self.assertGreater(len(days),0)
+        for r in d['issues']:
+            self.assertEqual(bool(r['late']),r['days_late']>0)
+            if not r['done']:
+                self.assertIsNone(r['invoice'])
