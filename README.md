@@ -3,7 +3,7 @@
 <!-- release -->
 **Prioritize late sample reports.** Filter overdue reports and billing discrepancies by sample. The queue orders late work by age and respects the selected report date.
 
-[Read the full case study](docs/case-study.md) · [Operations summary](docs/workspace.jpg) · [Overdue reports](docs/overdue-reports.jpg) · [Billing review](docs/billing-review.jpg)
+[Read the full project overview](docs/project-overview.md) · [Operations summary](docs/workspace.jpg) · [Overdue reports](docs/overdue-reports.jpg) · [Billing review](docs/billing-review.jpg)
 
 [![Operations summary](docs/workspace.jpg)](docs/workspace.jpg)
 
